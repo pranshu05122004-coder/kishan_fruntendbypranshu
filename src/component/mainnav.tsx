@@ -165,7 +165,7 @@ function Mainnav() {
                 </div>
 
                 <div className="diwali-greeting" aria-label="Happy Diwali">
-                  <span aria-hidden="true">🪔</span> Happy Diwali
+                  
                 </div>
               </div>
             </div>
@@ -259,23 +259,7 @@ function Mainnav() {
 
               {/* CATEGORY */}
 
-              <li className="nav-item">
-                <Link
-                  className={`nav-link premium-nav-link ${
-                    isActive("/category") ? "active" : ""
-                  }`}
-                  to="/category"
-                >
-                  <span className="nav-icon">
-                    <i className="fas fa-layer-group"></i>
-                  </span>
-
-                  <span>Category</span>
-
-                  <span className="nav-line"></span>
-                </Link>
-              </li>
-
+              
               {/* VLOG */}
 
               <li className="nav-item">

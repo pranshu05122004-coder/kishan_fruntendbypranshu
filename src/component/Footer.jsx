@@ -153,7 +153,7 @@ function Footer() {
 
                 <div className="fciinfo">
                   <strong>Address</strong>
-                  Mumbai, Maharashtra, India
+                  Plot No. 5, Main 30 Futa Road, New Sabhapur Gujran, Opp. Tony Builder, Karawal Nagar, Delhi – 110094.
                 </div>
               </div>
 
@@ -164,7 +164,7 @@ function Footer() {
 
                 <div className="fciinfo">
                   <strong>Phone</strong>
-                  +91 XXXXX XXXXX
+                  +91 08048034811.
                 </div>
               </div>
 
@@ -186,7 +186,7 @@ function Footer() {
 
                 <div className="fciinfo">
                   <strong>Business Hours</strong>
-                  Mon - Sat: 09 AM - 07 PM
+                  09:00 AM to 06:00
                 </div>
               </div>
             </div>

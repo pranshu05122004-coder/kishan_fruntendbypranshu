@@ -62,7 +62,7 @@ const Orders = () => {
 
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Kishan-Invoice-${orderId}.pdf`;
+      a.download = `Industrial-Doctor-Invoice-${orderId}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -96,7 +96,7 @@ const Orders = () => {
     return (
       order.order_number ||
       order.orderNumber ||
-      `KSN-${getOrderId(order)}`
+      `ID-${getOrderId(order)}`
     );
   };
 
@@ -210,7 +210,7 @@ const Orders = () => {
 
   if (loading) {
     return (
-      <div className="kishan-orders">
+      <div className="industrial-doctor-orders">
         <div className="orders-bg-glow glow-one" />
         <div className="orders-bg-glow glow-two" />
 
@@ -232,7 +232,7 @@ const Orders = () => {
 
   if (error) {
     return (
-      <div className="kishan-orders">
+      <div className="industrial-doctor-orders">
         <div className="orders-bg-glow glow-one" />
         <div className="orders-bg-glow glow-two" />
 
@@ -257,7 +257,7 @@ const Orders = () => {
 
   if (orders.length === 0) {
     return (
-      <div className="kishan-orders">
+      <div className="industrial-doctor-orders">
         <div className="orders-bg-glow glow-one" />
         <div className="orders-bg-glow glow-two" />
 
@@ -296,7 +296,7 @@ const Orders = () => {
   }
 
   return (
-    <div className="kishan-orders">
+    <div className="industrial-doctor-orders">
       <div className="orders-bg-grid" />
 
       <div className="orders-bg-glow glow-one" />
@@ -608,7 +608,7 @@ const Orders = () => {
                     <div>
                       <strong>Secure Order</strong>
                       <span>
-                        Protected by Kishan
+                        Protected by Industrial Doctor
                       </span>
                     </div>
                   </div>
@@ -670,10 +670,10 @@ const Orders = () => {
 
 const styles = `
 /* =====================================================
-   KISHAN — PREMIUM ORDERS
+   INDUSTRIAL DOCTOR — ORDERS
 ===================================================== */
 
-.kishan-orders {
+.industrial-doctor-orders {
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -695,9 +695,9 @@ const styles = `
   padding: 55px 24px 100px;
 }
 
-.kishan-orders *,
-.kishan-orders *::before,
-.kishan-orders *::after {
+.industrial-doctor-orders *,
+.industrial-doctor-orders *::before,
+.industrial-doctor-orders *::after {
   box-sizing: border-box;
 }
 
@@ -1675,7 +1675,7 @@ const styles = `
 
 @media (max-width: 800px) {
 
-  .kishan-orders {
+  .industrial-doctor-orders {
     padding: 25px 15px 60px;
   }
 
@@ -1875,9 +1875,9 @@ const styles = `
 
 @media (prefers-reduced-motion: reduce) {
 
-  .kishan-orders *,
-  .kishan-orders *::before,
-  .kishan-orders *::after {
+  .industrial-doctor-orders *,
+  .industrial-doctor-orders *::before,
+  .industrial-doctor-orders *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;

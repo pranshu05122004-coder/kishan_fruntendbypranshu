@@ -11,7 +11,7 @@ import Navbar from "./component/topnavbar";
 // Home Components
 import Hero from "./component/Hero";
 import MarqueeSection from "./component/MarqueeSection";
-import Category from "./component/Category";
+
 import About from "./component/about";
 import History from "./component/History";
 import Hours from "./component/Hours";
@@ -46,7 +46,7 @@ function Home() {
       <Hero />
       <MarqueeSection />
       <About />
-      <Category />
+      
       <History />
       <Hours />
       <Testimonials />
@@ -203,7 +203,7 @@ function CategoryPage() {
       <Navbar />
       <Mainnav />
 
-      <Category />
+    
 
       <Footer />
     </>
