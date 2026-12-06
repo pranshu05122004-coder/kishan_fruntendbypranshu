@@ -14,7 +14,7 @@ function About() {
                 <small>
                   Years of
                   <br />
-                  Industry Experience
+                  Industry Experienceeeeeee
                 </small>
               </div>
 
