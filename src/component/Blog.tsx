@@ -22,64 +22,9 @@ interface BlogComment {
   createdAt: string;
 }
 
-const blogPosts: BlogPost[] = [
-  {
-    id: 1,
-    title: "What is Industrial Automation?",
-    description:
-      "Understand how industrial automation works and how it improves productivity, accuracy and efficiency.",
-    content: `Industrial automation is the use of control systems, machines and technology to operate industrial processes with minimal human intervention.
-
-It helps industries improve production speed, reduce human errors and maintain consistent product quality.
-
-Common automation technologies include PLCs, sensors, robotics, SCADA systems and industrial controllers.
-
-Today, industrial automation plays an important role in manufacturing, packaging, automotive and many other industries.`,
-    category: "Automation",
-    image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000",
-    date: "December 09, 2026",
-    readTime: "4 min read",
-  },
-  {
-    id: 2,
-    title: "How to Choose the Right Industrial Products",
-    description:
-      "Learn the important factors to consider before selecting industrial equipment for your business.",
-    content: `Choosing the right industrial products is important for the safety and performance of your operations.
-
-Before purchasing any equipment, consider its application, specifications, quality, compatibility and maintenance requirements.
-
-Always check product documentation and technical specifications. Choosing the right product can help reduce downtime and improve operational efficiency.
-
-Consult an experienced technical professional when you are unsure about product selection.`,
-    category: "Industrial Products",
-    image:
-      "https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1000",
-    date: "December 09, 2026",
-    readTime: "5 min read",
-  },
-  {
-    id: 3,
-    title: "The Future of Technology in Manufacturing",
-    description:
-      "Explore how smart technology, robotics and connected machines are changing modern manufacturing.",
-    content: `Modern manufacturing is changing rapidly with the introduction of smart technologies.
-
-Robotics, artificial intelligence, Internet of Things and data analytics are helping industries make better decisions.
-
-Smart factories can monitor equipment, identify problems and improve production processes using real-time information.
-
-As technology develops, connected and intelligent manufacturing systems will become increasingly important.`,
-    category: "Technology",
-    image:
-      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1000",
-    date: "December 09, 2026",
-    readTime: "4 min read",
-  },
-];
-
 function Blog() {
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [, setBlogsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -94,23 +39,31 @@ function Blog() {
 
   const getToken = () => localStorage.getItem("token");
 
-  // Fetch latest blog counts from backend
+  // Fetch blogs and engagement counts from database
   useEffect(() => {
     fetch(`${API_BASE}/blogs`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch blogs.");
+        return res.json();
+      })
       .then((data) => {
         if (data.success && Array.isArray(data.blogs)) {
+          setBlogPosts(data.blogs);
+
           const counts: Record<number, { likesCount: number; commentsCount: number }> = {};
+
           data.blogs.forEach((post: BlogPost) => {
             counts[post.id] = {
               likesCount: Number(post.likesCount || 0),
               commentsCount: Number(post.commentsCount || 0),
             };
           });
+
           setBlogCounts(counts);
         }
       })
-      .catch((error) => console.error("Blog counts error:", error));
+      .catch((error) => console.error("Blog loading error:", error))
+      .finally(() => setBlogsLoading(false));
   }, []);
 
   // Load comments and current user's like status when opening a blog
