@@ -32,6 +32,8 @@ import ProductDetails from "./component/ProductDetails";
 import Variant from "./component/Variant";
 import Checkout from "./component/Checkout";
 import Orders from "./component/Orders.jsx";
+import Offers from "./component/Offers";
+import Blog from "./component/Blog";
 
 // ==========================================
 // HOME
@@ -280,6 +282,34 @@ function App() {
         <Route
           path="/products"
           element={<ProductsPage />}
+        />
+
+        {/* OFFERS */}
+
+        <Route
+          path="/offers"
+          element={
+            <>
+              <Navbar />
+              <Mainnav />
+              <Offers />
+              <Footer />
+            </>
+          }
+        />
+
+        {/* BLOG */}
+
+        <Route
+          path="/blog"
+          element={
+            <>
+              <Navbar />
+              <Mainnav />
+              <Blog />
+              <Footer />
+            </>
+          }
         />
 
         {/* PRODUCT DETAILS */}
