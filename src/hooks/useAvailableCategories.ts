@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { API_BASE } from "../config/api";
 
 interface Product {
-  category?: string | null;
+  main_category?: string | null;
 }
 
 export default function useAvailableCategories() {
@@ -27,7 +27,7 @@ export default function useAvailableCategories() {
         const available = Array.from(
           new Set(
             products
-              .map((product) => product.category?.trim())
+              .map((product) => product.main_category?.trim())
               .filter((category): category is string => Boolean(category))
           )
         );

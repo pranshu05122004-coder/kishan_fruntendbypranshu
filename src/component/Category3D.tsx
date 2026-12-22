@@ -11,6 +11,7 @@ const categoryOptions = [
   { name: "Actuators", code: "ACT", detail: "Industrial actuator solutions", icon: "⚙" },
   { name: "Lubrication Systems", code: "LUB", detail: "Automatic lubrication solutions", icon: "◌" },
   { name: "Bearings", code: "BRG", detail: "Industrial bearings & accessories", icon: "◎" },
+  { name: "Motors", code: "MOT", detail: "Industrial motors & drive solutions", icon: "⚙" },
 ];
 
 export default function Category3D() {
