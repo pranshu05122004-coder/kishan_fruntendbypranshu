@@ -184,9 +184,9 @@ function Hours() {
                   className="hrstime"
                   style={{ fontSize: ".8rem" }}
                 >
-                  SBS Colony, Karawal Nagar,
+                  Plot No. 05, Main 30 Futa Road, New Shabhapur Gujran,
                   <br />
-                  Delhi - 110094
+                  Opposite Tony Builders, Shaheed Bhagat Singh Colony, Karawal Nagar, Delhi - 110090
                 </span>
               </div>
 

@@ -1,6 +1,6 @@
 import { API_BASE } from "../config/api";
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 // =====================================
 // PRODUCT VARIANT
@@ -27,6 +27,7 @@ interface Product {
   name: string;
   slug?: string;
   category: string;
+  main_category?: string | null;
   price: number | string;
   old_price?: number | string | null;
   image: string;
@@ -42,6 +43,7 @@ interface Product {
 
 const Products: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] =
@@ -159,13 +161,32 @@ const Products: React.FC = () => {
           products
             .map(
               (product) =>
-                product.category
+                product.main_category
             )
-            .filter(Boolean)
+            .filter((category): category is string => typeof category === "string" && category.trim() !== "")
         )
       ),
     ];
   }, [products]);
+
+  // =====================================
+  // CATEGORY FROM RACING TRACK URL
+  // =====================================
+
+  useEffect(() => {
+    const requestedCategory = searchParams.get("category");
+
+    if (!requestedCategory || categories.length <= 1) {
+      return;
+    }
+
+    const matchedCategory = categories.find(
+      (category) =>
+        category.toLowerCase() === requestedCategory.toLowerCase()
+    );
+
+    setSelectedCategory(matchedCategory || "All");
+  }, [categories, searchParams]);
 
   // =====================================
   // FILTER PRODUCTS
@@ -178,8 +199,8 @@ const Products: React.FC = () => {
           ? products
           : products.filter(
               (product) =>
-                product.category ===
-                selectedCategory
+                (product.main_category || "").toLowerCase() ===
+                selectedCategory.toLowerCase()
             );
 
       if (searchTerm.trim()) {
@@ -194,6 +215,9 @@ const Products: React.FC = () => {
               .toLowerCase()
               .includes(search) ||
             product.category
+              .toLowerCase()
+              .includes(search) ||
+            (product.main_category || "")
               .toLowerCase()
               .includes(search) ||
             product.description

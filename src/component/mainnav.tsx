@@ -257,25 +257,47 @@ function Mainnav() {
                 </Link>
               </li>
 
-              {/* CATEGORY */}
-
-              
-              {/* VLOG */}
+              {/* OFFERS */}
 
               <li className="nav-item">
-                <a
-                  className="nav-link premium-nav-link"
-                  href="/#chefs"
+                <Link
+                  className={`nav-link premium-nav-link ${
+                    isActive("/offers") ? "active" : ""
+                  }`}
+                  to="/offers"
                   onClick={() => setMenuOpen(false)}
                 >
                   <span className="nav-icon">
-                    <i className="fas fa-play-circle"></i>
+                    <i className="fas fa-tags"></i>
                   </span>
 
-                  <span>Vlog</span>
+                  <span>Offers</span>
 
                   <span className="nav-line"></span>
-                </a>
+                </Link>
+              </li>
+
+              {/* CATEGORY */}
+
+              
+              {/* BLOG */}
+
+              <li className="nav-item">
+                <Link
+                  className={`nav-link premium-nav-link ${
+                    isActive("/blog") ? "active" : ""
+                  }`}
+                  to="/blog"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="nav-icon">
+                    <i className="fas fa-blog"></i>
+                  </span>
+
+                  <span>Blog</span>
+
+                  <span className="nav-line"></span>
+                </Link>
               </li>
 
               {/* REVIEWS */}

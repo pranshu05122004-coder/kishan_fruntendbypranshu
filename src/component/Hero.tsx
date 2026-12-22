@@ -176,7 +176,7 @@ function Hero() {
 
               {/* EMAIL BUTTON */}
               <a
-                href="mailto:info@industrialdoctor.in"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=info%40industrialdoctor.in" target="_blank" rel="noopener noreferrer"
                 className="hero-contact-btn hero-email-btn"
               >
                 <span className="contact-icon email-icon">
@@ -193,7 +193,7 @@ function Hero() {
 
               {/* WHATSAPP BUTTON */}
              <a
-  href="https://wa.me/918048034811?text=Hello%2C%20I%20am%20interested%20in%20your%20industrial%20automation%20products."
+  href="https://wa.me/918048034811"
   target="_blank"
   rel="noreferrer"
   className="hero-contact-btn hero-whatsapp-btn"

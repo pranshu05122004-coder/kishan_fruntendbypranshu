@@ -153,7 +153,7 @@ function Footer() {
 
                 <div className="fciinfo">
                   <strong>Address</strong>
-                  Plot No. 5, Main 30 Futa Road, New Sabhapur Gujran, Opp. Tony Builder, Karawal Nagar, Delhi – 110094.
+                  Plot No. 05, Main 30 Futa Road, New Shabhapur Gujran, Opposite Tony Builders, Shaheed Bhagat Singh Colony, Karawal Nagar, Delhi – 110090.
                 </div>
               </div>
 

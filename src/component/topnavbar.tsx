@@ -19,7 +19,7 @@ function TopBar() {
 
             <span>
               <i className="fas fa-map-marker-alt"></i>
-              Delhi, 110006
+              Karawal Nagar, Delhi 110090
             </span>
           </div>
 

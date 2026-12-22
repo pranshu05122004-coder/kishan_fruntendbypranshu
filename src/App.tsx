@@ -10,6 +10,7 @@ import Navbar from "./component/topnavbar";
 
 // Home Components
 import Hero from "./component/Hero";
+import Category from "./component/Category";
 import MarqueeSection from "./component/MarqueeSection";
 
 import About from "./component/about";
@@ -46,6 +47,7 @@ function Home() {
       <Mainnav />
 
       <Hero />
+      <Category />
       <MarqueeSection />
       <About />
       
@@ -205,7 +207,7 @@ function CategoryPage() {
       <Navbar />
       <Mainnav />
 
-    
+      <Category />
 
       <Footer />
     </>

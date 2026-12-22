@@ -1,0 +1,186 @@
+
+import { useState } from "react";
+
+import "../assets/css/Category.css";
+
+import category1 from "../assets/img/cat1.jfif";
+import category2 from "../assets/img/cat2.jfif";
+import category3 from "../assets/img/cat3.jfif";
+import category4 from "../assets/img/cat4.jfif";
+import category5 from "../assets/img/cat5.jfif";
+import category6 from "../assets/img/cat6.jfif";
+
+const categories = [
+  { name: "Sensors", count: "99+ Items", image: category1, code: "SEN" },
+  { name: "Pneumatics", count: "50+ Items", image: category2, code: "PNE" },
+  { name: "Linear Motion", count: "50+ Items", image: category3, code: "LIN" },
+  { name: "Actuators", count: "50+ Items", image: category4, code: "ACT" },
+  { name: "Lubrication Systems", count: "50+ Items", image: category5, code: "LUB" },
+  { name: "Bearings", count: "50+ Items", image: category6, code: "BRG" },
+];
+
+function Category() {
+  const [selected, setSelected] = useState(0);
+
+  const activeCategory = categories[selected];
+
+  return (
+    <section id="category" className="id-race-section">
+      <div className="id-race-glow id-race-glow-one"></div>
+      <div className="id-race-glow id-race-glow-two"></div>
+
+      <div className="container id-race-container">
+
+        {/* Heading */}
+        <div className="id-race-heading">
+          <div className="id-race-kicker">
+            <span className="id-live-dot"></span>
+            INDUSTRIAL DISCOVERY TRACK
+          </div>
+
+          <h2>
+            Choose Your <span>Destination</span>
+          </h2>
+
+          <p>
+            Take a tour through our industrial product universe.
+            Pick a checkpoint and discover what's inside.
+          </p>
+        </div>
+
+        {/* Race information */}
+        <div className="id-race-info">
+          <div className="id-race-info-left">
+            <span className="id-race-flag">🏁</span>
+            <div>
+              <strong>ENGINEER'S RACE</strong>
+              <small>YOUR INDUSTRIAL JOURNEY STARTS HERE</small>
+            </div>
+          </div>
+
+          <div className="id-race-progress">
+            <span>CHECKPOINT</span>
+            <strong>{String(selected + 1).padStart(2, "0")} / 06</strong>
+          </div>
+        </div>
+
+        {/* Race track */}
+        <div className="id-track-scroll">
+          <div className="id-track">
+
+            <div className="id-road">
+              <div className="id-road-edge"></div>
+              <div className="id-road-center"></div>
+              <div className="id-road-light"></div>
+            </div>
+
+            <div className="id-track-start">
+              <span>START</span>
+              <strong>🏁</strong>
+            </div>
+
+            {categories.map((category, index) => (
+              <div
+                className={`id-checkpoint ${
+                  index % 2 === 0 ? "id-checkpoint-top" : "id-checkpoint-bottom"
+                } ${selected === index ? "id-checkpoint-active" : ""}`}
+                key={category.code}
+              >
+                <button
+                  type="button"
+                  className="id-checkpoint-button"
+                  onClick={() => setSelected(index)}
+                  aria-label={`Explore ${category.name}`}
+                  aria-pressed={selected === index}
+                >
+                  <span className="id-checkpoint-card">
+                    <span className="id-checkpoint-image">
+                      <img src={category.image} alt={category.name} />
+                      <span className="id-checkpoint-image-overlay"></span>
+                      <span className="id-checkpoint-code">{category.code}</span>
+                    </span>
+
+                    <span className="id-checkpoint-details">
+                      <span className="id-checkpoint-number">
+                        CHECKPOINT {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <strong>{category.name}</strong>
+                      <small>{category.count}</small>
+                    </span>
+                  </span>
+
+                  <span className="id-track-pin">
+                    <span className="id-pin-inner">
+                      {selected === index ? "✓" : String(index + 1)}
+                    </span>
+                  </span>
+                </button>
+              </div>
+            ))}
+
+            <div className="id-track-finish">
+              <span>FINISH</span>
+              <strong>🏆</strong>
+            </div>
+
+          </div>
+        </div>
+
+        <div className="id-track-hint">
+          <span className="id-hint-arrow">←</span>
+          SELECT A CHECKPOINT TO EXPLORE
+          <span className="id-hint-arrow">→</span>
+        </div>
+
+        {/* Selected category reveal */}
+        <div className="id-race-reveal" key={activeCategory.code}>
+          <div className="id-reveal-image">
+            <img src={activeCategory.image} alt={activeCategory.name} />
+            <div className="id-reveal-image-overlay"></div>
+            <span className="id-reveal-stamp">ID / {activeCategory.code}</span>
+          </div>
+
+          <div className="id-reveal-content">
+            <span className="id-reveal-label">
+              <span></span>
+              CHECKPOINT {String(selected + 1).padStart(2, "0")} UNLOCKED
+            </span>
+
+            <h3>{activeCategory.name}</h3>
+
+            <p>
+              Explore our range of {activeCategory.name.toLowerCase()}
+              {" "}and discover reliable industrial solutions for your needs.
+            </p>
+
+            <div className="id-reveal-bottom">
+              <div className="id-reveal-count">
+                <strong>{activeCategory.count}</strong>
+                <small>AVAILABLE IN THIS CATEGORY</small>
+              </div>
+
+              <div className="id-reveal-status">
+                <span className="id-status-dot"></span>
+                READY TO EXPLORE
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom journey indicator */}
+        <div className="id-race-footer">
+          <div className="id-footer-progress">
+            <span style={{ width: `${((selected + 1) / categories.length) * 100}%` }}></span>
+          </div>
+          <div className="id-footer-text">
+            <span>YOUR JOURNEY</span>
+            <strong>{selected + 1} OF 6 CHECKPOINTS</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+export default Category;
