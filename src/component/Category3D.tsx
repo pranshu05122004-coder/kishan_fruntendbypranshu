@@ -2,8 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Category3D.css";
 import FlightScene from "./FlightScene";
+import useAvailableCategories from "../hooks/useAvailableCategories";
 
-const categories = [
+const categoryOptions = [
   { name: "Sensors", code: "SEN", detail: "Industrial sensing solutions", icon: "◉" },
   { name: "Pneumatics", code: "PNE", detail: "Pneumatic components & systems", icon: "◈" },
   { name: "Linear Motion", code: "LIN", detail: "Precision linear motion products", icon: "↗" },
@@ -14,6 +15,13 @@ const categories = [
 
 export default function Category3D() {
   const navigate = useNavigate();
+  const availableCategories = useAvailableCategories();
+
+  const categories = categoryOptions.filter((item) =>
+    availableCategories.some(
+      (name) => name.toLowerCase() === item.name.toLowerCase()
+    )
+  );
   const [selected, setSelected] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isFlying, setIsFlying] = useState(false);
